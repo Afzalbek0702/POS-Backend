@@ -19,7 +19,6 @@ app.use(helmet());
 app.use(express.json());
 // app.use(morgan("dev"));
 
-
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
@@ -27,5 +26,11 @@ app.use("/api/categories", categorieRoutes);
 // for varaint
 app.use("/api/product/", varinatRoutes);
 
+app.get("/", (req, res) => {
+	res.status(200).json({ message: "Server Succuess Running" });
+});
+
 app.use(errorMiddleware);
+app.listen(process.env.PORT || 5000, () => console.log("Server Running"));
+
 export default app;
