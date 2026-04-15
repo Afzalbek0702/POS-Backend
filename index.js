@@ -14,8 +14,8 @@ import { errorMiddleware } from "./middleware/error.middleware.js";
 
 const app = express();
 
-app.use(cors());
-app.use(helmet());
+// app.use(cors());
+// app.use(helmet());
 app.use(express.json());
 // app.use(morgan("dev"));
 
@@ -31,6 +31,7 @@ app.get("/", (req, res) => {
 });
 
 app.use(errorMiddleware);
+
 app.listen(process.env.PORT || 5000, () => console.log("Server Running"));
 
-export default app;
+// export default app;

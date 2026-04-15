@@ -1,5 +1,5 @@
 import prisma from "../../lib/prisma.js";
-import { io } from "../../server.js";
+// import { io } from "../../server.js";
 
 export const createOrder = async data => {
 	let total = 0;
