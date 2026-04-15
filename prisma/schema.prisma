@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+//   output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    
+  createdAt DateTime  @default(now())
+  Product   Product[]
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  price       Float
+  image       String?
+  categoryId  Int
+  isAvailable Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  Category    Category @relation(fields: [categoryId], references: [id])
+  orderItems   OrderItem[]
+  variants    Variant[]
+}
+
+model Variant {
+  id        Int     @id @default(autoincrement())
+  name      String
+  price     Float
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+enum OrderStatus {
+  PENDING
+  COOKING
+  DONE
+}
+
+model Order {
+  id     Int         @id @default(autoincrement())
+  total  Float
+  items  OrderItem[]
+  status    OrderStatus @default(PENDING)
+  createdAt DateTime @default(now())
+}
+
+model OrderItem {
+  id       Int   @id @default(autoincrement())
+  price    Float
+  quantity Int
+  orderId  Int
+  productId Int
+  product  Product @relation(fields: [productId], references: [id])
+  order    Order @relation(fields: [orderId], references: [id])
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  name     String
+  email    String @unique
+  password String
+  role     Role   @default(CASHIER)
+}
+
+enum Role {
+  CASHIER
+  KITCHEN
+  ADMIN
+}
